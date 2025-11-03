@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil & Link — Nama Anda</title>
+  <meta name="description" content="Link menuju channel YouTube, Instagram, dan Saweria." />
+  <style>
+    :root{
+      --bg:#1C1C1C;
+      --card:#1C1C1C;
+      --accent:#ff7a59;
+      --text:#e6f0ff
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background-color: var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh
+    }
+    .card{
+      background-image: url('img/bagkround.jpg');
+      background-size: cover;
+      background-position: center;
+      padding:28px;
+      border-radius:12px;
+      max-width:420px;
+      width:100%;
+      box-shadow:0 10px 30px rgba(2,6,23,.6);
+      text-align:center
+    }
+    .avatar{
+      width:96px;
+      height:96px;
+      border-radius:50%;
+      background: none;
+      margin:0 auto 14px;
+      display:block;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    h1{margin:0 0 6px;font-size:20px}
+    p.lead{margin:0 0 18px;color:#bcd1ff;font-size:14px}
+    .links{display:flex;flex-direction:column;gap:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;color:#071022;background:#e6f0ff;font-weight:600;transition:transform .12s}
+    .btn.secondary{background:transparent;border:1px solid rgba(230,240,255,.08);color:var(--text)}
+    .btn:active{transform:scale(.98)}
+    .small{margin-top:12px;font-size:13px;color:#b6c8ff}
+    .copy{margin-top:14px;background:transparent;border:none;color:var(--accent);cursor:pointer;font-weight:600}
+    footer{margin-top:12px;font-size:12px;color:#9fb2ff}
+    @media (max-width:420px){.card{padding:20px}}
+
+    /* Snow effect */
+    .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999}
+    .snowflake{
+      position:absolute;
+      top:-10vh;
+      background:#fff;
+      border-radius:50%;
+      opacity:.9;
+      will-change:transform,opacity;
+      /* single animation that moves down and slightly sideways */
+      animation-name:fall;
+      animation-timing-function:linear;
+      animation-iteration-count:infinite;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-10vh) translateX(0); opacity:0.9}
+      50%{opacity:0.95}
+      100%{transform:translateY(120vh) translateX(24px); opacity:0.85}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <span class="avatar" aria-hidden="true">
+      <img src="img/logo.jpg" alt="Logo">
+    </span>
+    <h1>Muhammad Aprijal Maulana</h1>
+    <p class="lead">Hallo Nama Saya Aprijal Saya Content Creator Gaming</p>
+
+    <div class="links" aria-label="Link sosial">
+      <a class="btn" id="yt" href="https://youtube.com/@aprijalmaulanachannel?si=e36vzSOsUpXWweyV" target="_blank" rel="noopener noreferrer">Channel YouTube</a>
+      <a class="btn secondary" id="ig" href="https://www.instagram.com/a.prijal?igsh=bW1tMjFrbWh6Nmc=" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="btn secondary" id="sw" href="https://sociabuzz.com/aprijal/tribe" target="_blank" rel="noopener noreferrer">SosialBuzz (Dukungan)</a>
+    </div>
+
+    <div class="small">Suport Kalian Bisa Membuat Aku Tambah Semangat</div>
+
+    <button class="copy" id="copyBtn" title="Salin link Saweria">Salin link Saweran</button>
+
+    <footer>Terima kasih sudah mendukung 🎉</footer>
+  </main>
+
+  <!-- container for snow flakes -->
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <script>
+    // Teks siap pakai untuk disalin — sekarang hanya URL Saweria
+    const bioText = 'https://sociabuzz.com/aprijal/tribe';
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(bioText);
+        document.getElementById('copyBtn').textContent = 'Tertempel!'; // sementara konfirmasi
+        setTimeout(()=> document.getElementById('copyBtn').textContent = 'Salin link Saweria', 2000);
+      } catch (e) {
+        alert('Gagal menyalin. Silakan salin secara manual:\n\n' + bioText);
+      }
+    });
+  </script>
+
+  <script>
+    // create simple snow effect (titik putih turun)
+    (function(){
+      const container = document.getElementById('snow');
+      if(!container) return;
+      const COUNT = 40; // jumlah titik
+      for(let i=0;i<COUNT;i++){
+        const f = document.createElement('div');
+        f.className = 'snowflake';
+        const left = Math.random()*100; // %
+        const size = Math.random()*6 + 2; // px
+        const dur = Math.random()*7 + 5; // 5s - 12s
+        const delay = Math.random()*-12; // negative so beberapa sudah turun
+        const opacity = Math.random()*0.5 + 0.5;
+        f.style.left = left + '%';
+        f.style.width = size + 'px';
+        f.style.height = size + 'px';
+        f.style.opacity = opacity;
+        f.style.animationDuration = dur + 's';
+        f.style.animationDelay = delay + 's';
+        // small horizontal variance by slightly adjusting translateX via inline transform origin
+        // (final animation uses translateX(24px) as max; different left positions create variety)
+        container.appendChild(f);
+      }
+    })();
+  </script>
+</body>
+</html>
